@@ -111,3 +111,21 @@ cabeza
 | **Desencolar al frente** | $O(1)$ | $O(n)$ | `Cola` solo mueve `frente = frente.siguiente`; `Array.shift()` desplaza elementos. |
 | **Ver frente (`verFrente`)** | $O(1)$ | $O(1)$ | Acceso directo al primer elemento. |
 | **Tamaño / Vacía** | $O(1)$ | $O(1)$ | Lectura directa de contador o longitud. |
+
+---
+
+## MiniReto 6: Urgencias primero · Simulación sábado
+
+### Cálculo manual previo (1 consultorio · 20 min por atención)
+
+* **08:00** — Llega **Toby** (General). Inicia **08:00** (espera **0 min**), termina **08:20**.
+* **08:20** — Esperan Max (08:05, G), Luna (08:10, U), Simón (08:20, G). Urgencia: **Luna**. Inicia **08:20** (espera **10 min**), termina **08:40**.
+* **08:40** — Esperan Max (G), Simón (G), Kira (08:25, U), Nala (08:40, G). Urgencia: **Kira**. Inicia **08:40** (espera **15 min**), termina **09:00**.
+* **09:00** — Esperan Max (G), Simón (G), Nala (G) y llega **Rocky** (09:00, U). Urgencia: **Rocky**. Inicia **09:00** (espera **0 min**), termina **09:20**.
+* **09:20** — Sin urgencias; quedan Max (08:05), Simón (08:20), Nala (08:40). Sale **Max**. Inicia **09:20** (espera **75 min**), termina **09:40**.
+* **09:40** — Quedan Simón (08:20) y Nala (08:40). Sale **Simón**. Inicia **09:40** (espera **80 min**), termina **10:00**.
+* **10:00** — Queda **Nala** (08:40). Inicia **10:00** (espera **80 min**), termina **10:20**.
+
+* **Promedio Urgencias:** $(10 + 15 + 0) / 3 = \mathbf{8.33\text{ min}}$.
+* **Promedio Generales:** $(0 + 75 + 80 + 80) / 4 = \mathbf{58.75\text{ min}}$.
+* **Comparación:** Coincide exactamente con el resultado de `src/simulacion.js`.
