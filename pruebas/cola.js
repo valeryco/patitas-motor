@@ -1,5 +1,5 @@
 const assert = require("node:assert");
-const Cola = require("../src/cola");
+const Cola = require("../src/estructuras/cola");
 
 const colaTurnos = new Cola();
 assert.strictEqual(colaTurnos.desencolar(), null);

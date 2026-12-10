@@ -5,8 +5,8 @@ const {
   rutaDeServicio,
   precioPaquete,
 } = require("./src/dominio/catalogo");
-const Recepcion = require("./src/dominio/Recepcion");
-const Editor = require("./src/dominio/Editor");
+const Recepcion = require("./src/dominio/recepcion");
+const Editor = require("./src/dominio/editor");
 
 function aMinutos(horaStr) {
   const [h, m] = horaStr.split(":").map(Number);
