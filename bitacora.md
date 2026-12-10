@@ -156,3 +156,35 @@ cabeza
 | `ListaEnlazada` | Secuencial (enlazada) | Historial clínico por mascota y búsquedas sobre atenciones. | `agregarAlInicio`/`agregarAlFinal`: $O(1)$; `buscar`/`insertarDespuesDe`/`eliminar`/`recorrer`: $O(n)$. |
 | `Cola` | FIFO | Colas de `urgencias` y `generales` dentro de `Recepcion`. | `encolar`: $O(1)$; `desencolar`: $O(1)$; `verFrente`/`estaVacia`/`tamanio`: $O(1)$. |
 | `Pila` | LIFO | Pilas `pilaDeshacer` y `pilaRehacer` dentro de `Editor`. | `apilar`: $O(1)$; `desapilar`: $O(1)$; `verTope`/`estaVacia`/`tamanio`: $O(1)$. |
+
+---
+
+## MiniReto 9: El catálogo de servicios anidado
+
+### 1. Diseño recursivo (caso base, reducción y combinación)
+
+* **`contarServicios(categoria)`:**
+  * **Caso base:** `categoria.subcategorias` está vacía (`[]`); no hay subcategorías hijas y retorna `categoria.servicios.length`.
+  * **Reducción:** cada llamada recursiva baja a una subcategoría `sub` de `categoria.subcategorias` (un subárbol más pequeño).
+  * **Combinación:** suma `categoria.servicios.length` más el resultado de `contarServicios(sub)` para cada subcategoría.
+* **`listarCatalogo(categoria, nivel)`:**
+  * **Caso base:** cuando `categoria.subcategorias` está vacía y termina de imprimir sus `servicios`, el `for...of` de subcategorías no realiza más llamadas.
+  * **Reducción:** avanza a cada subcategoría incrementando `nivel + 1`.
+  * **Combinación:** imprime la categoría/servicios con sangría proporcional a `nivel` (`"  ".repeat(nivel)`) y luego delega en cada subcategoría.
+* **`profundidad(categoria)`:**
+  * **Caso base:** `categoria.subcategorias.length === 0` (una hoja), retorna `1`.
+  * **Reducción:** evalúa `profundidad(sub)` en cada subcategoría hija.
+  * **Combinación:** retorna `1 + Math.max(...)` entre las profundidades de las subcategorías.
+
+### 2. Traza de la pila de llamadas: `contarServicios(Cirugías)`
+
+```text
+1. entra contarServicios("Cirugías")      [servicios.length = 0] -> llama a "Esterilización"
+2.   entra contarServicios("Esterilización") [servicios.length = 2] -> llama a subcategorías ([])
+3.     retorna 2 desde "Esterilización"
+4.   suma 2 en "Cirugías" (acumulado = 2) -> llama a "Limpieza dental"
+5.     entra contarServicios("Limpieza dental") [servicios.length = 1] -> subcategorías ([])
+6.     retorna 1 desde "Limpieza dental"
+7.   suma 1 en "Cirugías" (acumulado = 3)
+8. retorna 3 desde "Cirugías"
+```
