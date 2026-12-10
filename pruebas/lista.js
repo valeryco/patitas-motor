@@ -44,3 +44,44 @@ assert.deepStrictEqual(
 assert.strictEqual(l2.cola.dato.id, "X");
 
 console.log("Todos los 6 casos de ListaEnlazada pasaron correctamente.");
+
+// 1. Eliminar en lista vacía
+const vacia = new ListaEnlazada();
+assert.strictEqual(vacia.eliminar((d) => d.id === "A"), null);
+assert.strictEqual(vacia.cabeza, null);
+assert.strictEqual(vacia.cola, null);
+assert.strictEqual(vacia.obtenerTamanio(), 0);
+
+// 2. Eliminar el único nodo
+const uno = new ListaEnlazada();
+uno.agregarAlFinal({ id: 1 });
+assert.deepStrictEqual(uno.eliminar((d) => d.id === 1), { id: 1 });
+assert.strictEqual(uno.cabeza, null);
+assert.strictEqual(uno.cola, null);
+assert.strictEqual(uno.obtenerTamanio(), 0);
+
+// 3. Eliminar la cabeza (en lista de varios)
+const listaBase = new ListaEnlazada();
+[10, 20, 30].forEach((id) => listaBase.agregarAlFinal({ id }));
+assert.deepStrictEqual(listaBase.eliminar((d) => d.id === 10), { id: 10 });
+assert.strictEqual(listaBase.cabeza.dato.id, 20);
+assert.strictEqual(listaBase.obtenerTamanio(), 2);
+
+// 4. Eliminar la cola
+assert.deepStrictEqual(listaBase.eliminar((d) => d.id === 30), { id: 30 });
+assert.strictEqual(listaBase.cola.dato.id, 20);
+assert.strictEqual(listaBase.cola.siguiente, null);
+assert.strictEqual(listaBase.obtenerTamanio(), 1);
+
+// 5. Eliminar algo que no existe
+assert.strictEqual(listaBase.eliminar((d) => d.id === 999), null);
+assert.strictEqual(listaBase.obtenerTamanio(), 1);
+
+// 6. Insertar después de la cola
+assert.strictEqual(listaBase.insertarDespuesDe((d) => d.id === 20, { id: 40 }), true);
+assert.strictEqual(listaBase.cola.dato.id, 40);
+assert.strictEqual(listaBase.cola.siguiente, null);
+assert.strictEqual(listaBase.obtenerTamanio(), 2);
+
+console.log("Todos los casos borde del MiniReto 3 pasaron.");
+
