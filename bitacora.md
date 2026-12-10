@@ -197,3 +197,22 @@ cabeza
 
 * **Cómo funciona el paquete real:** En `"Cirugías"`, los servicios suman `$280.000 + $350.000 + $150.000 = $780.000`. Aplicando el `10 %` de descuento **una sola vez al final**, el precio es `$780.000 * 0.9 = $702.000`.
 * **Por qué es incorrecto descontar en cada llamada:** Si cada nivel o subcategoría aplicara `* 0.9` al retornar, un servicio en un nivel más profundo se multiplicaría por `0.9` varias veces de forma acumulativa (por ejemplo, `0.9 * 0.9 = 0.81`, un 19 % de descuento en vez del 10 %), alterando el total del paquete. Por eso se separa `sumaServicios(categoria)` de `precioPaquete(categoria)`.
+
+---
+
+## MiniReto 11: El historial, de forma recursiva
+
+### 1. ¿Por qué `imprimirAlReves()` invierte el orden sin estructuras auxiliares?
+Al hacer primero `this.imprimirAlReves(nodo.siguiente)` antes del `console.log(nodo.dato)`, cada llamada queda suspendida en la **pila de llamadas (*call stack*)** esperando que terminen los nodos siguientes. Cuando se alcanza `nodo === null`, las funciones van desapilándose de la última a la primera (LIFO), imprimiendo primero el último nodo y al final la `cabeza`.
+
+### 2. Prueba con 100.000 atenciones (`tamanioRecursivo()`) y memoria de pila
+Cada llamada recursiva crea un nuevo *stack frame* en la pila de llamadas. En listas muy largas (como 100.000 nodos), la profundidad de recursión puede superar el tamaño máximo permitido de la pila de llamadas y lanzar `RangeError: Maximum call stack size exceeded`, mientras que la versión iterativa usa memoria espacial $O(1)$.
+
+### 3. Comparación iterativa vs. recursiva
+
+| Operación | Iterativa (Tiempo / Espacio) | Recursiva (Tiempo / Espacio) | Decisión oficial para el motor |
+| :--- | :---: | :---: | :--- |
+| `obtenerTamanio` / `tamanioRecursivo` | $O(1)$ tiempo / $O(1)$ espacio | $O(n)$ tiempo / $O(n)$ pila | **Iterativa (`obtenerTamanio`)**: $O(1)$ real sin riesgo de desbordar pila. |
+| Costo total (`recorrer` vs `costoTotalRecursivo`) | $O(n)$ tiempo / $O(1)$ espacio | $O(n)$ tiempo / $O(n)$ pila | **Iterativa con `recorrer`**: evita $O(n)$ de espacio en pila en historiales largos. |
+| `buscar` / `buscarRecursivo` | $O(n)$ tiempo / $O(1)$ espacio | $O(n)$ tiempo / $O(n)$ pila | **Iterativa (`buscar`)**: mismo tiempo $O(n)$ con menor consumo de pila. |
+| `imprimirAlReves` | $O(n)$ tiempo / $O(n)$ (pila/arreglo auxiliar) | $O(n)$ tiempo / $O(n)$ pila | **Recursiva (`imprimirAlReves`)**: expresa el orden inverso de forma natural y limpia. |
