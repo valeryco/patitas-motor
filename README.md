@@ -1,22 +1,34 @@
-# Motor Patitas (v0.2)
+# Motor Patitas (v1.0)
 
-Núcleo de historiales clínicos y recepción para la clínica veterinaria **Patitas** (Envigado), implementado desde cero en JavaScript.
+Sistema núcleo de gestión de historiales clínicos, recepción prioritaria, edición reversible y catálogo jerárquico para la clínica veterinaria **Patitas** (Envigado), construido desde cero en JavaScript.
 
-## Funcionalidades v0.2
-* **Historiales clínicos (`Nodo`, `ListaEnlazada`, `RegistroClinico`):** registro cronológico por mascota, recorrido, búsqueda, inserción intermedia y eliminación segura.
-* **Recepción y prioridades (`Cola`, `Recepcion`):** cola FIFO en $O(1)$ y atención prioritaria de urgencias respetando el orden de llegada.
-* **Deshacer y rehacer (`Pila`, `Editor`):** reversión y reaplicación de acciones con limpieza de `rehacer` ante nuevas operaciones.
-* **Simulación (`src/simulacion.js`):** simula la mañana del sábado, calcula tiempos de espera y promedios, corrige errores con `deshacer()` y muestra historiales actualizados.
+## Estructura del proyecto
+
+* **`src/estructuras/`**:
+  * `Nodo.js`: unidad básica con `dato` y `siguiente`.
+  * `ListaEnlazada.js`: lista simplemente enlazada (`cabeza`, `cola`, `tamanio`) con operaciones iterativas y recursivas.
+  * `Cola.js`: cola FIFO (`frente`, `final`, `cantidad`) en tiempo constante.
+  * `Pila.js`: pila LIFO (`apilar`, `desapilar`, `verTope`, `estaVacia`, `tamanio`).
+* **`src/dominio/`**:
+  * `RegistroClinico.js`: asocia a cada mascota su `ListaEnlazada` mediante `Map`.
+  * `Recepcion.js`: gestiona colas de `urgencias` y `generales` con prioridad para urgencias.
+  * `Editor.js`: envuelve `RegistroClinico` con `pilaDeshacer` y `pilaRehacer`.
+  * `catalogo.js`: catálogo anidado de servicios con funciones recursivas de recorrido, búsqueda, rutas, paquetes y rangos.
+* **`demo.js`**: demostración integral de 5 secciones del motor v1.0.
+* **`pruebas/todo.js`**: suite de pruebas con verificación de casos normales y bordes (`OK` / `FALLA`).
 
 ## Cómo ejecutar
 
 ```bash
-node src/reporte.js
-node src/simulacion.js
-node pruebas/nodos.js
-node pruebas/lista.js
-node pruebas/cola.js
-node pruebas/editor.js
+node demo.js
+node pruebas/todo.js
 ```
 
-Revisa [`bitacora.md`](./bitacora.md) para los diagramas, benchmarks, trazas y tablas de complejidad.
+## Complejidad de las estructuras principales
+
+| Estructura | Operaciones principales | Complejidad temporal |
+| :--- | :--- | :--- |
+| `ListaEnlazada` | `agregarAlInicio`, `agregarAlFinal`, `obtenerTamanio` | $O(1)$ |
+| `ListaEnlazada` | `buscar`, `insertarDespuesDe`, `eliminar`, `recorrer`, métodos recursivos | $O(n)$ |
+| `Cola` | `encolar`, `desencolar`, `verFrente`, `estaVacia`, `tamanio` | $O(1)$ |
+| `Pila` | `apilar`, `desapilar`, `verTope`, `estaVacia`, `tamanio` | $O(1)$ |

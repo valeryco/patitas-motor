@@ -216,3 +216,22 @@ Cada llamada recursiva crea un nuevo *stack frame* en la pila de llamadas. En li
 | Costo total (`recorrer` vs `costoTotalRecursivo`) | $O(n)$ tiempo / $O(1)$ espacio | $O(n)$ tiempo / $O(n)$ pila | **Iterativa con `recorrer`**: evita $O(n)$ de espacio en pila en historiales largos. |
 | `buscar` / `buscarRecursivo` | $O(n)$ tiempo / $O(1)$ espacio | $O(n)$ tiempo / $O(n)$ pila | **Iterativa (`buscar`)**: mismo tiempo $O(n)$ con menor consumo de pila. |
 | `imprimirAlReves` | $O(n)$ tiempo / $O(n)$ (pila/arreglo auxiliar) | $O(n)$ tiempo / $O(n)$ pila | **Recursiva (`imprimirAlReves`)**: expresa el orden inverso de forma natural y limpia. |
+
+---
+
+## MiniReto 12: Cierre de la semana · Resumen de los 12 MiniRetos y decisiones de diseño
+
+* **MiniReto 1 (`Nodo`):** pieza base con `dato` y `siguiente`; demostró cómo perder un enlace corta el recorrido.
+* **MiniReto 2 (`ListaEnlazada` inserciones):** referencias `cabeza` y `cola` con inserción $O(1)$ al inicio y al final.
+* **MiniReto 3 (`ListaEnlazada` búsqueda/inserción/eliminación):** manejo de cabeza, intermedios, cola y lista vacía sin romper enlaces.
+* **MiniReto 4 (`RegistroClinico` y `reporte.js` · v0.1):** composición con `Map` por mascota e historiales cronológicos.
+* **MiniReto 5 (`Cola` FIFO):** estructura con nodos en $O(1)$, mucho más rápida que `Array.shift()` ($O(n)$).
+* **MiniReto 6 (`Recepcion` y simulación):** dos colas (`urgencias` y `generales`) y simulación por eventos en minutos.
+* **MiniReto 7 (`Pila` y `Editor`):** pilas LIFO para `deshacer` y `rehacer`, limpiando `rehacer` al registrar una nueva acción.
+* **MiniReto 8 (`simulacion.js` · v0.2):** integración de recepción, editor, validación de sala vacía y corrección de errores.
+* **MiniReto 9 (`catalogo.js` recorrido recursivo):** contar, listar con jerarquía y calcular profundidad en árboles/catálogos anidados.
+* **MiniReto 10 (`catalogo.js` búsquedas, rutas y paquetes):** retorno temprano, rutas completas, filtro por rango y paquete con descuento único del 10 %.
+* **MiniReto 11 (`ListaEnlazada` recursiva):** comparación iterativa vs. recursiva, impresión inversa con la pila de llamadas y análisis de desbordamiento.
+* **MiniReto 12 (`v1.0`):** organización en `src/estructuras/` y `src/dominio/`, `demo.js`, `pruebas/todo.js`, `README.md` y bitácora completa.
+
+**Elección de estructuras por problema:** `ListaEnlazada` para historiales cronológicos y correcciones puntuales sin desplazar arreglos; `Cola` para turnos FIFO y prioridades en recepción; `Pila` para historial de acciones reversibles (`deshacer`/`rehacer`); `Map` para indexar historiales por mascota; y recursión para estructuras jerárquicas anidadas como el catálogo.
