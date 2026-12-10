@@ -1,5 +1,4 @@
 # Bitácora Técnica · Motor Patitas (v0.2)
-**Sesiones 7 y 8 · Listas enlazadas, Pilas y Colas — Clínica Veterinaria Patitas (Envigado)**
 
 ---
 
