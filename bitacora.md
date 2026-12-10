@@ -146,3 +146,13 @@ cabeza
 | **6** | `rehacer` | `[A, B]` | `[AGREGAR(A), AGREGAR(B)]` | `[ELIMINAR(A)]` |
 | **7** | `agregar C` | `[A, B, C]` | `[AGREGAR(A), AGREGAR(B), AGREGAR(C)]` | `[]` *(vaciada por nueva acción)* |
 | **8** | `rehacer` | `[A, B, C]` | `[AGREGAR(A), AGREGAR(B), AGREGAR(C)]` | `[]` |
+
+---
+
+## MiniReto 8: Patitas v0.2 · Tabla de estructuras del motor
+
+| Estructura | Principio | Uso en Patitas | Operaciones principales y complejidad |
+| :--- | :---: | :--- | :--- |
+| `ListaEnlazada` | Secuencial (enlazada) | Historial clínico por mascota y búsquedas sobre atenciones. | `agregarAlInicio`/`agregarAlFinal`: $O(1)$; `buscar`/`insertarDespuesDe`/`eliminar`/`recorrer`: $O(n)$. |
+| `Cola` | FIFO | Colas de `urgencias` y `generales` dentro de `Recepcion`. | `encolar`: $O(1)$; `desencolar`: $O(1)$; `verFrente`/`estaVacia`/`tamanio`: $O(1)$. |
+| `Pila` | LIFO | Pilas `pilaDeshacer` y `pilaRehacer` dentro de `Editor`. | `apilar`: $O(1)$; `desapilar`: $O(1)$; `verTope`/`estaVacia`/`tamanio`: $O(1)$. |
