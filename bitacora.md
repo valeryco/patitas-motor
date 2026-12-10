@@ -188,3 +188,12 @@ cabeza
 7.   suma 1 en "Cirugías" (acumulado = 3)
 8. retorna 3 desde "Cirugías"
 ```
+
+---
+
+## MiniReto 10: Buscar en profundidad, rutas y paquetes
+
+### Error común: aplicar el descuento del 10 % en cada llamada recursiva
+
+* **Cómo funciona el paquete real:** En `"Cirugías"`, los servicios suman `$280.000 + $350.000 + $150.000 = $780.000`. Aplicando el `10 %` de descuento **una sola vez al final**, el precio es `$780.000 * 0.9 = $702.000`.
+* **Por qué es incorrecto descontar en cada llamada:** Si cada nivel o subcategoría aplicara `* 0.9` al retornar, un servicio en un nivel más profundo se multiplicaría por `0.9` varias veces de forma acumulativa (por ejemplo, `0.9 * 0.9 = 0.81`, un 19 % de descuento en vez del 10 %), alterando el total del paquete. Por eso se separa `sumaServicios(categoria)` de `precioPaquete(categoria)`.

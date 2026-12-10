@@ -79,9 +79,65 @@ function profundidad(categoria) {
   return 1 + Math.max(...categoria.subcategorias.map((sub) => profundidad(sub)));
 }
 
+function buscarServicio(categoria, nombre) {
+  const encontradoAqui = categoria.servicios.find((srv) => srv.nombre === nombre);
+  if (encontradoAqui) {
+    return encontradoAqui;
+  }
+  for (const sub of categoria.subcategorias) {
+    const encontradoEnSub = buscarServicio(sub, nombre);
+    if (encontradoEnSub) {
+      return encontradoEnSub;
+    }
+  }
+  return null;
+}
+
+function rutaDeServicio(categoria, nombre) {
+  const estaAqui = categoria.servicios.some((srv) => srv.nombre === nombre);
+  if (estaAqui) {
+    return [categoria.nombre, nombre];
+  }
+  for (const sub of categoria.subcategorias) {
+    const rutaHija = rutaDeServicio(sub, nombre);
+    if (rutaHija) {
+      return [categoria.nombre, ...rutaHija];
+    }
+  }
+  return null;
+}
+
+function sumaServicios(categoria) {
+  let total = categoria.servicios.reduce((acc, srv) => acc + srv.precio, 0);
+  for (const sub of categoria.subcategorias) {
+    total += sumaServicios(sub);
+  }
+  return total;
+}
+
+function precioPaquete(categoria) {
+  return sumaServicios(categoria) * 0.9;
+}
+
+function serviciosEnRango(categoria, min, max) {
+  const filtrados = categoria.servicios.filter(
+    (srv) => srv.precio >= min && srv.precio <= max
+  );
+  const resultados = [...filtrados];
+  for (const sub of categoria.subcategorias) {
+    resultados.push(...serviciosEnRango(sub, min, max));
+  }
+  return resultados;
+}
+
 module.exports = {
   catalogo,
   contarServicios,
   listarCatalogo,
   profundidad,
+  buscarServicio,
+  rutaDeServicio,
+  sumaServicios,
+  precioPaquete,
+  serviciosEnRango,
 };
