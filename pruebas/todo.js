@@ -1,10 +1,10 @@
-const Nodo = require("../src/estructuras/Nodo");
-const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
-const Cola = require("../src/estructuras/Cola");
-const Pila = require("../src/estructuras/Pila");
-const RegistroClinico = require("../src/dominio/RegistroClinico");
-const Recepcion = require("../src/dominio/Recepcion");
-const Editor = require("../src/dominio/Editor");
+const Nodo = require("../src/estructuras/nodo");
+const ListaEnlazada = require("../src/estructuras/lista-enlazada");
+const Cola = require("../src/estructuras/cola");
+const Pila = require("../src/estructuras/pila");
+const RegistroClinico = require("../src/dominio/registro-clinico");
+const Recepcion = require("../src/dominio/recepcion");
+const Editor = require("../src/dominio/editor");
 const {
   catalogo,
   contarServicios,

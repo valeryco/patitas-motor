@@ -1,5 +1,5 @@
-const Recepcion = require("./Recepcion");
-const Editor = require("./Editor");
+const Recepcion = require("./recepcion");
+const Editor = require("./editor");
 
 function aMinutos(horaStr) {
   const [h, m] = horaStr.split(":").map(Number);

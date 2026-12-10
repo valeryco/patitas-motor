@@ -1,4 +1,4 @@
-const RegistroClinico = require("./RegistroClinico");
+const RegistroClinico = require("./registro-clinico");
 
 const datosIniciales = [
   { mascota: "Lola (gata)", fecha: "02/02", motivo: "Vacunación anual", veterinario: "Dra. Ríos", costo: 85000 },

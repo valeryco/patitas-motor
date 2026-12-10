@@ -1,5 +1,5 @@
 const assert = require("node:assert");
-const ListaEnlazada = require("../src/ListaEnlazada");
+const ListaEnlazada = require("../src/lista-enlazada");
 
 // Caso 1: agregarAlFinal en lista vacía
 const l1 = new ListaEnlazada();

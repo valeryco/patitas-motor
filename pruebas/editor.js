@@ -1,5 +1,5 @@
 const assert = require("node:assert");
-const Editor = require("../src/Editor");
+const Editor = require("../src/editor");
 
 const editor = new Editor();
 const mascota = "Luna";

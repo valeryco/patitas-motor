@@ -1,4 +1,4 @@
-const ListaEnlazada = require("./ListaEnlazada");
+const ListaEnlazada = require("./lista-enlazada");
 
 class RegistroClinico {
   constructor() {
