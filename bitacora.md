@@ -129,3 +129,20 @@ cabeza
 * **Promedio Urgencias:** $(10 + 15 + 0) / 3 = \mathbf{8.33\text{ min}}$.
 * **Promedio Generales:** $(0 + 75 + 80 + 80) / 4 = \mathbf{58.75\text{ min}}$.
 * **Comparación:** Coincide exactamente con el resultado de `src/simulacion.js`.
+
+---
+
+## MiniReto 7: Deshacer y rehacer (`Pila` LIFO y `Editor`)
+
+* **Decisión de estructura:** Se implementa `Pila` con arreglo usando `push` y `pop` sobre el tope para obtener $O(1)$ en `apilar`, `desapilar`, `verTope`, `estaVacia` y `tamanio` sin crear nodos adicionales por operación.
+
+| Paso | Operación | Historial (`Luna`) | Pila `deshacer` (base → tope) | Pila `rehacer` (base → tope) |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | `agregar A` | `[A]` | `[AGREGAR(A)]` | `[]` |
+| **2** | `agregar B` | `[A, B]` | `[AGREGAR(A), AGREGAR(B)]` | `[]` |
+| **3** | `eliminar A` | `[B]` | `[AGREGAR(A), AGREGAR(B), ELIMINAR(A)]` | `[]` |
+| **4** | `deshacer` | `[B, A]` | `[AGREGAR(A), AGREGAR(B)]` | `[ELIMINAR(A)]` |
+| **5** | `deshacer` | `[A]` | `[AGREGAR(A)]` | `[ELIMINAR(A), AGREGAR(B)]` |
+| **6** | `rehacer` | `[A, B]` | `[AGREGAR(A), AGREGAR(B)]` | `[ELIMINAR(A)]` |
+| **7** | `agregar C` | `[A, B, C]` | `[AGREGAR(A), AGREGAR(B), AGREGAR(C)]` | `[]` *(vaciada por nueva acción)* |
+| **8** | `rehacer` | `[A, B, C]` | `[AGREGAR(A), AGREGAR(B), AGREGAR(C)]` | `[]` |
